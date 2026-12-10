@@ -1,0 +1,22 @@
+{
+  "input": "stdin",
+  "command": [
+    "copilot",
+    "-p",
+    "Execute the factory task from standard input. Follow its required final output protocol.",
+    "--silent",
+    "--no-ask-user",
+    "--trust-folder",
+    "--allow-tool=write",
+    "--allow-tool=shell(git diff)",
+    "--allow-tool=shell(git log)",
+    "--allow-tool=shell(git show)",
+    "--allow-tool=shell(git status)",
+    "--deny-tool=shell(git push)",
+    "--deny-tool=shell(gh pr)",
+    "--deny-tool=shell(az)"
+  ],
+  "model": null,
+  "model_args": ["--model", "{model}"],
+  "env": {}
+}

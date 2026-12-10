@@ -1,0 +1,63 @@
+name: Factory contract
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    if: github.event_name != 'schedule'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m unittest discover -s tests -p test_factory.py -v
+
+  container:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    env:
+      FACTORY_LIVE_CONTAINER: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: docker pull python:3.12-alpine
+      - run: python -m unittest discover -s tests -p test_factory.py -k ContainerRunnerTests -v
+
+  live:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.FACTORY_LIVE_SMOKE == 'true'
+    runs-on: ubuntu-latest
+    env:
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+      FACTORY_LIVE_COPILOT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Require live credentials
+        run: test -n "$COPILOT_GITHUB_TOKEN"
+      - name: Install missing harness
+        run: command -v copilot || npm install --global @github/copilot@1.0.119-0
+      - run: python -m unittest discover -s tests -p test_factory.py -k LiveCopilotTests -v
+      - name: Notify Teams on contract failure
+        if: failure()
+        env:
+          TEAMS_WORKFLOW_WEBHOOK: ${{ secrets.TEAMS_WORKFLOW_WEBHOOK }}
+        run: python scripts/notify_contract_failure.py

@@ -1,0 +1,20 @@
+{
+  "tasks": [
+    {
+      "id": "implement-feature",
+      "role": "developer",
+      "objective": "Replace this objective with the exact behavior that the project needs.",
+      "depends_on": [],
+      "paths": ["src/*", "tests/*"],
+      "acceptance": ["The implementation satisfies the supplied feature contract.", "Focused regression tests cover the changed behavior."]
+    },
+    {
+      "id": "document-feature",
+      "role": "documenter",
+      "objective": "Document the new feature and its user-visible contract.",
+      "depends_on": ["implement-feature"],
+      "paths": ["docs/*", "README.md"],
+      "acceptance": ["The documentation matches the implemented behavior."]
+    }
+  ]
+}

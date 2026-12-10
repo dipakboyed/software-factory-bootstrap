@@ -1,0 +1,7 @@
+{
+  "input": "stdin",
+  "command": ["replace-with-your-agent-executable"],
+  "model": null,
+  "model_args": [],
+  "env": {}
+}

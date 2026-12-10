@@ -1,0 +1,7 @@
+{
+  "commands": {
+    "build": [["{python}", ".factory/factory.py", "python-build", "--start", "src"]],
+    "test": [["{python}", ".factory/factory.py", "python-test", "--start", "tests"]],
+    "acceptance": [["{python}", ".factory/factory.py", "python-test", "--start", "acceptance"]]
+  }
+}

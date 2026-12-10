@@ -1,0 +1,31 @@
+{
+  "input": "argv",
+  "command": [
+    "agency",
+    "--log-dir",
+    "{log_dir}",
+    "copilot",
+    "--session-id",
+    "{session_id}",
+    "--no-default-mcps",
+    "--no-config-plugins",
+    "-p",
+    "{prompt}",
+    "--",
+    "--silent",
+    "--no-ask-user",
+    "--max-autopilot-continues",
+    "0",
+    "--allow-tool=write",
+    "--allow-tool=shell(git diff)",
+    "--allow-tool=shell(git log)",
+    "--allow-tool=shell(git show)",
+    "--allow-tool=shell(git status)",
+    "--deny-tool=shell(git push)",
+    "--deny-tool=shell(gh pr)",
+    "--deny-tool=shell(az)"
+  ],
+  "model": null,
+  "model_args": ["--model", "{model}"],
+  "env": {}
+}

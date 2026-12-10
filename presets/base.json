@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "harness": {},
+  "runner": {"type": "local"},
+  "limits": {
+    "workers": 2,
+    "attempts": 2,
+    "command_timeout_seconds": 600,
+    "harness_timeout_seconds": 900
+  },
+  "required_gates": ["build", "test", "acceptance"],
+  "protected_paths": ["acceptance/*"],
+  "commands": {
+    "setup": [],
+    "build": [],
+    "lint": [],
+    "test": [],
+    "acceptance": [],
+    "deploy": [],
+    "smoke": [],
+    "rollback": []
+  }
+}

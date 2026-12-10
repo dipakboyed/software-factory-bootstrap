@@ -1,0 +1,8 @@
+{
+  "commands": {
+    "setup": [["dotnet", "restore"]],
+    "build": [["dotnet", "build", "--no-restore"]],
+    "test": [["{python}", ".factory/factory.py", "dotnet-test", "--filter", "Category!=Acceptance"]],
+    "acceptance": [["{python}", ".factory/factory.py", "dotnet-test", "--filter", "Category=Acceptance"]]
+  }
+}

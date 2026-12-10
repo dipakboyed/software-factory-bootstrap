@@ -1,0 +1,13 @@
+{
+  "commands": {
+    "deploy": [
+      ["az", "deployment", "group", "create", "--resource-group", "{env:AZURE_RESOURCE_GROUP}", "--template-file", "infra/main.bicep", "--parameters", "sourceRevision={env:FACTORY_VERIFIED_SHA}"]
+    ],
+    "smoke": [
+      ["{python}", "scripts/check_health.py", "{env:APP_HEALTH_URL}"]
+    ],
+    "rollback": [
+      ["az", "deployment", "group", "create", "--resource-group", "{env:AZURE_RESOURCE_GROUP}", "--template-file", "infra/main.bicep", "--parameters", "sourceRevision={env:PREVIOUS_VERIFIED_SHA}"]
+    ]
+  }
+}
