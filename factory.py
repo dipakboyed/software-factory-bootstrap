@@ -775,7 +775,7 @@ def doctor(repo, config):
 
 def python_test(start):
     sys.path.insert(0, str(Path.cwd()))
-    suite = unittest.defaultTestLoader.discover(start)
+    suite = unittest.TestLoader().discover(start)
     if suite.countTestCases() == 0:
         raise FactoryError("Test discovery found zero tests.")
     return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1

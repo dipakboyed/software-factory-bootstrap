@@ -175,8 +175,11 @@ class PlanAndConfigTests(Fixture):
     def test_zero_discovered_tests_fail(self):
         empty = self.home / "empty_tests"
         empty.mkdir()
-        with self.assertRaisesRegex(factory.FactoryError, "zero"):
-            factory.python_test(str(empty))
+        with patch.object(sys, "path", sys.path.copy()), \
+                patch.object(unittest, "defaultTestLoader", unittest.TestLoader()) as loader:
+            loader.discover(str(self.repo))
+            with self.assertRaisesRegex(factory.FactoryError, "zero"):
+                factory.python_test(str(empty))
 
     def test_dotnet_results_reject_zero_and_failed_tests(self):
         for total, passed in ((0, 0), (2, 1), (2, 2)):
